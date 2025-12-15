@@ -1,0 +1,27 @@
+#the mod name as displayed in-game
+displayName: "Polar Form"
+
+#the internal name of your mod
+name: "polar-form"
+
+#your name
+author: "Photon_gravity"
+
+#the fully qualified main class of the mod
+main: "polarform.PolarMain"
+
+#the mod description as seen in the mod dialog
+description: "Explore a new planet submerged in naphtha and utilize buildings with an exotic, new form."
+
+#the mod version
+version: 1.0
+
+#the minimum game build required to run this mod
+minGameVersion: 145
+
+#this is a java mod
+java: true
+
+dependencies: [
+    multi-block-lib
+]
