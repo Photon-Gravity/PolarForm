@@ -30,7 +30,8 @@ public class PolarPlanets {
                     Color.valueOf("fffcab"),
                     Color.valueOf("fffed7"),
                     Color.valueOf("ffffff"),
-                    Color.valueOf("e6fbff")
+                    Color.valueOf("e6fbff"),
+                    Color.valueOf("cbf7ff")
             );
         }};
 
@@ -64,6 +65,7 @@ public class PolarPlanets {
             allowLaunchToNumbered = false;
             allowSectorInvasion = false;
             unlockedOnLand.add(PolarEffectBlocks.coreOrigin);
+            defaultCore = PolarEffectBlocks.coreOrigin;
 
 
             landCloudColor = PolarPal.naphtha;

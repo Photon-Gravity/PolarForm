@@ -181,7 +181,7 @@ public class CircleDistillationColumn extends GenericCrafter {
 			if(distillate == null) return;
 
 			 //check if this should be working
-			shouldWork = communicatedShouldWork && (distillate.itemProduct == null || itemCapacity > items.get(distillate.itemProduct)) && (distillate.liquidProduct == null || liquidCapacity > liquids.get(distillate.liquidProduct.liquid));
+			shouldWork = communicatedShouldWork && (distillate.itemProduct == null || itemCapacity > items.get(distillate.itemProduct)) && (distillate.liquidProduct == null || liquidCapacity > liquids.get(distillate.liquidProduct.liquid) + distillate.liquidProduct.amount);
 
 			if(distillate.liquidProduct != null && shouldWork){ //produce liquid
 				liquids.add(distillate.liquidProduct.liquid, Math.min(distillate.liquidProduct.amount * distiller.getEfficiency() * Time.delta, liquidCapacity - liquids.get(distillate.liquidProduct.liquid)));

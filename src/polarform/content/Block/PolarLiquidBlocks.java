@@ -18,10 +18,10 @@ public class PolarLiquidBlocks {
         vacuumPump = new CirclePump("vacuum-pump"){{
             size = 2;
             requirements(Category.liquid, with(platinum, 7, vanadium, 11, galvanizedSubunit, 10));
-            researchCost = with(platinum, 21, vanadium, 44, galvanizedSubunit, 20);
+            researchCost = with(platinum, 144, vanadium, 256, galvanizedSubunit, 457);
 
-            pumpAmount = 12/s;
-            consumePower(40/s);
+            pumpAmount = 6/s;
+            consumePower(30/s);
         }};
 
         fluidTube = new UnobtrusiveConduit("fluid-tube"){{

@@ -55,6 +55,11 @@ public class PolarPal {
 
 
 		halofroth = Color.valueOf("296c66"),
-		halofrothDark = Color.valueOf("144344")
+		halofrothDark = Color.valueOf("144344"),
+
+		vanIon0 = Color.valueOf("b78fff"),
+		vanIon1 = Color.valueOf("72ff77"),
+		vanIon2 = Color.valueOf("7ae4ff"),
+		vanIon3 = Color.valueOf("f7ff72")
 	;
 }

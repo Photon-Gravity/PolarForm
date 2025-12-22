@@ -18,7 +18,7 @@ public class PolarEnvBlocks {
 		halodilute, halodiluteWall,
 		graphenite, sparseGraphenite, grapheniteWall, grapheniteChunk, grapheniteDiamondChunk, grapheniteBoulder,
 
-		bitumenFloor,
+		bitumenFloor, bitumenWall, bitumenBoulder,
 
 
 		vanadiumOre, platinumOre,
@@ -95,6 +95,7 @@ public class PolarEnvBlocks {
 
 		grapheniteWall = new StaticWall("graphenite-wall"){{
 			variants = 5;
+			sparseGraphenite.asFloor().wall = this;
 			graphenite.asFloor().wall = this;
 		}};
 
@@ -110,6 +111,7 @@ public class PolarEnvBlocks {
 
 		grapheniteBoulder = new Prop("graphenite-boulder"){{
 			variants = 5;
+			sparseGraphenite.asFloor().decoration = this;
 			graphenite.asFloor().decoration = this;
 		}};
 
@@ -117,6 +119,15 @@ public class PolarEnvBlocks {
 			variants = 5;
 		}};
 
+		bitumenWall = new StaticWall("bitumen-wall"){{
+			variants = 5;
+			bitumenFloor.asFloor().wall = this;
+		}};
+
+		bitumenBoulder = new Prop("bitumen-boulder"){{
+			variants = 5;
+			bitumenFloor.asFloor().decoration = this;
+		}};
 
 		vanadiumOre = new OreBlock("vanadium-ore"){{
 			itemDrop = vanadium;

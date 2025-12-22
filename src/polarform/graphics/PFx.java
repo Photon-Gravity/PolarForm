@@ -6,6 +6,7 @@ import arc.graphics.g2d.Fill;
 import arc.math.geom.Vec2;
 import mindustry.entities.Effect;
 import mindustry.graphics.Layer;
+import mindustry.graphics.Pal;
 
 import static arc.graphics.g2d.Draw.alpha;
 import static arc.graphics.g2d.Draw.color;
@@ -30,6 +31,39 @@ public class PFx {
 			alpha(b.fout() * 0.8f);
 			v.trns(45, len * b.fin());
 			Fill.circle(e.x + v.x, e.y + v.y, 3f * b.fin() + 0.5f + Math.min(b.fin() * 8, 1));
+		});
+		Draw.z(z);
+	}),
+	burningChlorine = new Effect(4*s, e-> {
+		rand.setSeed(e.id);
+		float p = rand.random(-1f, 1f);
+		float len = 24f - 4 * Math.abs(p);
+
+		float t = 2f * e.fin()*(1 - Math.abs(2*p/3)) + Math.abs(2*p/3) - 0.25f;
+		float z = Draw.z();
+
+		Draw.z(111);
+		if(t > 1f){
+			color(PolarPal.halofrothDark);
+			//Draw.z(111);
+		} else if(t > 0.666f){
+			color(PolarPal.halofroth, PolarPal.halofrothDark, (t-0.666f) * 3);
+			//Draw.z(111);
+		} else if( t > 0.5f) {
+			color(Pal.darkFlame, PolarPal.halofroth, (t-0.5f) * 6);
+			//Draw.z(112);
+		} else if (t > 0.333f) {
+			color(Pal.lightFlame, Pal.darkFlame, (t-0.333f)*6);
+			//Draw.z(113);
+		} else {
+			color(PolarPal.chlorine, Pal.lightFlame, Math.max(0, t*3));
+			//Draw.z(114);
+		}
+
+		e.scaled(e.lifetime * rand.random(0.3f, 1f), b -> {
+			alpha(b.fout() * 0.5f);
+			v.trns(135, len * b.fin());
+			Fill.circle(e.x + v.x + b.fin() * b.fin() * 8f + 2f * p - 5f, e.y + v.y + b.fin() * b.fin() * 8f + 2f * p + 5f, 2f * b.fin() * b.fin() + 1.5f + Math.min(b.fin(), 1));
 		});
 		Draw.z(z);
 	}),

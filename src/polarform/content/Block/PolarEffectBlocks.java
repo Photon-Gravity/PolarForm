@@ -18,7 +18,7 @@ public class PolarEffectBlocks {
             requirements(Category.effect, with(platinum, 1000, vanadium, 875, galvanizedSubunit, 100));
 
             unitType = PolarUnits.operand;
-            itemCapacity = 6000;
+            itemCapacity = 3000;
             alwaysUnlocked = true;
         }};
     }

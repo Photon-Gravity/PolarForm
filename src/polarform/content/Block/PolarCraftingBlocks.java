@@ -1,10 +1,12 @@
 package polarform.content.Block;
 
+import mindustry.gen.Sounds;
 import mindustry.type.Category;
 import mindustry.type.ItemStack;
 import mindustry.type.LiquidStack;
 import mindustry.world.Block;
 import mindustry.world.draw.*;
+import polarform.content.PolarSounds;
 import polarform.graphics.*;
 import polarform.type.block.MulticircleCrafter;
 import polarform.type.block.circle.CircleCrafter;
@@ -38,6 +40,7 @@ public class PolarCraftingBlocks {
 
 			outputLiquid = new LiquidStack(platinacid, 12/s);
 
+			ambientSound = PolarSounds.dissolveLoop;
 			drawer = new DrawMulti(
 					new DrawRegion("-bottom"),
 					new DrawLiquidTile(naphtha, 9*px),
@@ -74,10 +77,10 @@ public class PolarCraftingBlocks {
 			size = 2;
 			requirements(Category.crafting, with(platinum, 45, vanadium, 30, galvanizedSubunit, 39));
 			researchCost = with(platinum, 126, vanadium, 73, galvanizedSubunit, 63);
-
 			linkValues = Circles.C4L;
-
 			edgeTiles = Circles.C4E;
+
+			itemCapacity = 30;
 
 			consumeLiquid(tar, 72/s);
 			consumePower(65/s);
@@ -92,6 +95,7 @@ public class PolarCraftingBlocks {
 					new ItemStack(soot, 3)
 			};
 
+			ambientSound = Sounds.steam;
 			drawer = new DrawMulti(
 					new DrawRegion("-bottom"),
 					new DrawLiquidTile(tar),
@@ -105,6 +109,7 @@ public class PolarCraftingBlocks {
 			researchCost = with(platinum, 54, vanadium, 38, galvanizedSubunit, 34);
 			liquidCapacity = 120;
 
+			ambientSound = Sounds.none;
 			drawer = new DrawMulti(
 					new DrawDefault(),
 					new DrawDistillationLiquid()
@@ -150,7 +155,7 @@ public class PolarCraftingBlocks {
 					new LiquidStack(naphtha, 12/s)
 			);
 			consumeItem(vanadium, 1);
-			craftTime = 2*s;
+			craftTime = 1*s;
 
 			outputLiquid = new LiquidStack(vanadocene, 12/s);
 
@@ -170,7 +175,7 @@ public class PolarCraftingBlocks {
 			consumeLiquid(vanadocene,  30/s);
 			craftTime = s;
 
-			outputItems = with(vanadium, 1, soot, 6);
+			outputItems = with(vanadium, 2, soot, 6);
 			outputLiquid = new LiquidStack(chlorine, 6/s);
 
 			drawer = new DrawMulti(
@@ -216,6 +221,7 @@ public class PolarCraftingBlocks {
 			outputLiquids = new LiquidStack[]{new LiquidStack(nitride, 6/s), new LiquidStack(ethylene, 30/s)};
 			liquidOutputDirections = new int[]{0, 2};
 
+			ambientSound = Sounds.electricHum;
 			drawer = new DrawMulti(
 					new DrawDefault(),
 					new DrawLiquidOutputs()
@@ -245,9 +251,9 @@ public class PolarCraftingBlocks {
 				new DrawAdvCultivator(PolarPal.naphthaMiddark.cpy().mul(0.75f).add(PolarPal.explosiveTrinolChargeMiddark.cpy().mul(0.25f)), PolarPal.naphtha.cpy().mul(0.75f).add(PolarPal.explosiveTrinolCharge.cpy().mul(0.25f)), -28*px, -15*px),
 				new DrawAdvCultivator(PolarPal.naphthaMiddark.cpy().mul(0.5f).add(PolarPal.explosiveTrinolChargeMiddark.cpy().mul(0.5f)), PolarPal.naphtha.cpy().mul(0.5f).add(PolarPal.explosiveTrinolCharge.cpy().mul(0.5f)), 0, 32*px),
 				new DrawAdvCultivator(PolarPal.naphthaMiddark.cpy().mul(0.25f).add(PolarPal.explosiveTrinolChargeMiddark.cpy().mul(0.75f)), PolarPal.naphtha.cpy().mul(0.25f).add(PolarPal.explosiveTrinolCharge.cpy().mul(0.75f)), 28*px, -15*px),
-				new DrawRegion("-rotor", 180/s, true){{x=-28*px;y=-15*px;}},
-				new DrawRegion("-rotor", -360/s, true){{y=32*px;}},
-				new DrawRegion("-rotor", 540/s, true){{x=28*px;y=-15*px;}},
+				new DrawOffsetRegion("-rotor", 180/s, true){{x=-28*px;y=-15*px;}},
+				new DrawOffsetRegion("-rotor", -360/s, true){{y=32*px;}},
+				new DrawOffsetRegion("-rotor", 540/s, true){{x=28*px;y=-15*px;}},
 				new DrawDefault()
 			);
 		}};

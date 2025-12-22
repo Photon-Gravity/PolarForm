@@ -15,6 +15,8 @@ import static polarform.content.Block.PolarPowerBlocks.*;
 import static polarform.content.Block.PolarProductionBlocks.*;
 import static polarform.content.PolarItems.*;
 import static polarform.content.PolarLiquids.*;
+import static polarform.content.PolarSectors.descent;
+import static polarform.content.PolarSectors.viscousFlatland;
 
 public class FulleraTechTree {
 	public static void load() {
@@ -50,14 +52,17 @@ public class FulleraTechTree {
 
 					});
 				});
-				node(vacuumPump, () -> { //remember to lock this behind sector #2
+				node(vacuumPump, Seq.with(new Objectives.OnSector(viscousFlatland)), () -> { //remember to lock this behind sector #2
 
 				});
 			});
 
 			node(halogenDome, fulleraSector, () -> {
 				node(chlorineBurner, () -> {
-					node(diffusionTurbine, Seq.with(new Objectives.Produce(soot)), () -> {
+					node(vanadiumIonChannel, () -> {
+
+					});
+					node(diffusionTurbine, Seq.with(new Objectives.Research(fractionationColumn)), () -> {
 
 					});
 					node(radialNode, () -> {
@@ -71,27 +76,17 @@ public class FulleraTechTree {
 
 			node(halogenicReactionBasin, Seq.with(new Objectives.Research(siphon)), () -> {
 				node(galvanizer, () -> {
-					node(tarBoiler, Seq.with(new Objectives.Produce(tar)), () -> {
+					node(tarBoiler, Seq.with(new Objectives.Research(vacuumPump)), () -> {
 						node(vanadoceneSynthesizer, () -> {
 
 						});
-						node(pyrolysisChamber, () -> {
-
-						});
 						node(acroleicPolymerizer, () -> {
-							node(exchangeThermolysisVessel, () -> {
-								node(explosiveFrother, () -> {
 
-								});
-							});
 						});
 					});
-					node(fractionationColumn, Seq.with(new Objectives.Produce(tar)), () -> {
+					node(fractionationColumn, Seq.with(new Objectives.Research(tarBoiler)), () -> {
 
 					});
-				});
-				node(aromaticCatalyzer, () -> {
-
 				});
 			});
 
@@ -131,6 +126,12 @@ public class FulleraTechTree {
 							});
 						});
 					});
+				});
+			});
+
+			node(descent, ()->{
+				node(viscousFlatland, Seq.with(new Objectives.SectorComplete(descent), new Objectives.Research(galvanizer), new Objectives.Produce(galvanizedSubunit)), ()->{
+
 				});
 			});
 		});
